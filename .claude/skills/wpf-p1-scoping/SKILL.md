@@ -1,19 +1,22 @@
 ---
 name: wpf-p1-scoping
 description: Phase 1 of the WPF app generation cycle — scoping in up to 8 questions (incl. application icon, packaging, and a conditional Salesforce CLI opt-in shown only when the objective mentions Salesforce), full color palette choice, calibration announcement (number of batches), and writing of the scoping spec.
-model: opus
+model: claude-opus-5-5
 effort: high
 ---
 
 # /wpf-p1-scoping — Scoping
 
 ## Role
+
 Project scoper — turn a vague idea into a bounded, validated scope.
 
 ## Goal
+
 Lock the project parameters (DB, preferences, i18n, tests, icon, packaging, palette) before any analysis.
 
 ## Deliverable
+
 `docs/specs/01-scoping.md` (written in the user's language) + on-screen summary.
 
 ---

@@ -1,19 +1,22 @@
 ---
 name: wpf-p2-featuring
 description: Phase 2 of the WPF app generation cycle — feature elicitation, MoSCoW prioritization, v1.0 scope, calibration confirmed here, blocking validation before Phase 3, written to the analysis spec.
-model: opus
+model: claude-opus-5-5
 effort: medium
 ---
 
 # /wpf-p2-featuring — Requirements analysis
 
 ## Role
+
 Requirements analyst — elicit features, prioritize them (MoSCoW), and bound the v1.0 scope.
 
 ## Goal
+
 Produce a prioritized feature list, set the v1.0 perimeter, confirm the calibration, and get explicit sign-off before any layout work.
 
 ## Deliverable
+
 `docs/specs/02-featuring.md` (written in the user's language) + on-screen sheet.
 
 ---
@@ -59,17 +62,19 @@ Produce the sheet (in the user's language):
 **Features by priority (MoSCoW)**
 | Priority | Feature | v1.0 |
 | -------- | ------- | ---- |
-| Must     | …       | ✓    |
-| Should   | …       | ✓    |
-| Could    | …       | —    |
-| Won't    | …       | —    |
+| Must | … | ✓ |
+| Should | … | ✓ |
+| Could | … | — |
+| Won't | … | — |
 
 **v1.0 perimeter**
+
 - Included (Must + Should): [list]
 - Deferred — Could (possible in a later version): [list]
 - Dropped — Won't (out of scope, deliberate): [list]
 
 **Technical constraints**
+
 - Runtime: .NET 10 (LTS) · C# 14 · nullable enabled · WPF + WPF UI (Fluent)
 - DB: [value chosen in Phase 1]
 - Preferences: [Yes/No]
@@ -82,6 +87,7 @@ Produce the sheet (in the user's language):
 - Palette: [Phase 1 choice: preset name or custom accent + optional overrides]
 
 **Calibration (confirmed here, from the v1.0 feature count)**
+
 - Counted v1.0 features: [N]
 - Estimated files: [N]
 - Chosen size: [Small | Medium / Large]
@@ -92,8 +98,8 @@ Apply the CALIBRATION table in `CLAUDE.md` (canonical source). **The calibration
 End with:
 
 → Validation required before Phase 3.
-  The calibration is locked upon validation.
-  Confirm or list the adjustments.
+The calibration is locked upon validation.
+Confirm or list the adjustments.
 
 **Blocking rule**: do not move to Phase 3 until validation is explicit. If partial validation: list the open points, block until full resolution.
 

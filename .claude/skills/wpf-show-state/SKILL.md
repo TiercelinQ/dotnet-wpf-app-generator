@@ -1,7 +1,7 @@
 ---
 name: wpf-show-state
 description: Show the current state of the generation project — phase, batch, next action, locked decisions, open points.
-model: haiku
+model: claude-haiku-5-5
 effort: low
 ---
 

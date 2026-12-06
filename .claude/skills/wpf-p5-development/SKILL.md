@@ -1,7 +1,7 @@
 ---
 name: wpf-p5-development
 description: Phase 5 of the WPF app generation cycle — development and batch delivery, files written directly to disk, executable verification, final README.
-model: sonnet
+model: claude-sonnet-5-5
 effort: medium
 ---
 
@@ -111,12 +111,7 @@ Apply `@rules/verification.md` — the executable commands (§A, blocking when t
   ```json
   {
     "permissions": {
-      "allow": [
-        "Bash(dotnet:*)",
-        "Read",
-        "Write",
-        "Edit"
-      ],
+      "allow": ["Bash(dotnet:*)", "Read", "Write", "Edit"],
       "deny": [
         "Read(**/.env)",
         "Read(**/.env.*)",
@@ -134,7 +129,16 @@ Apply `@rules/verification.md` — the executable commands (§A, blocking when t
       ]
     },
     "hooks": {
-      "Stop": [{ "hooks": [{ "type": "command", "command": "dotnet format --verify-no-changes --no-restore" }] }]
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "dotnet format --verify-no-changes --no-restore"
+            }
+          ]
+        }
+      ]
     }
   }
   ```

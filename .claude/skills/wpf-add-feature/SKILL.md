@@ -1,19 +1,22 @@
 ---
 name: wpf-add-feature
 description: Add a feature, service, entity, or change to a WPF app already delivered by this framework. Use when the user asks to add or modify functionality on an existing project, respecting the locked architectural contract and the security rules.
-model: sonnet
+model: claude-sonnet-5-5
 effort: high
 ---
 
 # /wpf-add-feature — Add a feature to a delivered app
 
 ## Role
+
 Senior .NET/WPF developer working on an existing, contracted codebase.
 
 ## Goal
+
 Add the requested feature end-to-end (model → service → viewmodel → view), contract-compliant, secure, after an explicit contract-diff validation, without scope creep.
 
 ## Deliverable
+
 The created/modified files on disk (one batch) + an updated `docs/specs/04-architect.md` if the structure changed + verified build.
 
 ---
@@ -50,6 +53,7 @@ Mark a `(recommended)` option for each closed question, inferred from the existi
 ## Step 2 — In-contract OR deviation
 
 Decide before writing anything:
+
 - **In-contract** — a new entity or an extension within the MVVM split (`model + service + viewmodel + view`), a new command on an existing ViewModel backed by an existing service, a new control within the existing resource keys, a new non-secret preference key. Proceed to the diff as a straightforward addition.
 - **Deviation** — a new NuGet package, a new window, any change to the security posture (data location, process execution, secret storage), a second file for one entity beyond `model + service + viewmodel + view`, a change to a service interface consumed elsewhere, or anything the locked contract does not cover. **STOP → declare the deviation in the diff, explain why → wait for validation before writing.** Never exceed the contract silently. **The diff + validation IS the protocol.**
 
@@ -60,18 +64,23 @@ Produce (in the user's language):
 ## Contract diff — addition: [feature name]
 
 ### Created files
+
 [list]
 
 ### Modified files
+
 [list with nature: added method, added DTO member, added control…]
 
 ### Created/modified services and commands
+
 [list — service interface + implementation, ViewModel command, DI registration and lifetime]
 
 ### Created test files (if Q4 = Yes)
+
 [mirror list]
 
 ### Impact on design-system / layout
+
 [none | new control to respect within existing resource keys]
 
 → Validation required before writing. Update `docs/specs/04-architect.md` once the diff is applied.
@@ -103,6 +112,7 @@ Deliver each created/modified file as a complete block, written to disk. If test
 ## Step 5b — Changelog entry
 
 After the feature is delivered, append an entry under `## [Unreleased]` in `docs/release/CHANGELOG.md` (`@rules/versioning.md`) — **in English**, no version bump:
+
 - `### Added` — the new capability, one concise line (add a `### Changed` line too if it alters existing behavior).
 - If the change is backward-incompatible, mark it `**BREAKING:**` (drives a MAJOR at release).
 - If `docs/release/CHANGELOG.md` is absent (app predates the system), skip silently and suggest `/wpf-load-project` to initialize it.
@@ -114,6 +124,7 @@ Do **not** bump the version — that happens at `/wpf-release`. Mention it once,
 If the user reports an anomaly after delivery, apply the `@rules/mvvm.md` cleanup protocol then offer `/wpf-save-memory`.
 
 ## Anti-patterns — what NOT to do
+
 - **Do not** write anything not listed in the validated diff, or improve adjacent code (that is `/wpf-refactor-code`, on request).
 - **Do not** add a service without an interface, a DI registration, and input validation.
 - **Do not** put logic in a view's code-behind, call a service from a view, or `new` a service instead of resolving it.
@@ -129,6 +140,7 @@ If the user reports an anomaly after delivery, apply the `@rules/mvvm.md` cleanu
 Apply `@rules/verification.md` (§A executable + §A-bis acceptance run (launch, visible window, the commands touched) + §B static — a failing check is blocking; security and threading checks are not optional). Key points: all created/modified files match the validated diff; every new service registered and consumed through its interface; no regression in the existing build (`dotnet build` clean, warnings still errors); if tests, `dotnet test` exit 0 on the **whole** project. Then apply `@rules/readme.md` — regenerate the README if the change touched a README-documented aspect.
 
 ## When the user asks something adjacent
+
 - **"Just make it work, never mind the architecture"** → push back: the MVVM split and the threading rules are what keep a WPF app testable and crash-free. Implement within them.
 - **"Add a whole new screen/entity"** → that is a contract extension. Declare the new files, services, and registrations in the diff, validate, then build.
 - **"Fix this bug while you're here"** → if outside the current request scope, flag it and switch to `/wpf-fix-issue` rather than bundling an unrelated change.

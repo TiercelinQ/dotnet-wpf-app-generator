@@ -1,19 +1,22 @@
 ---
 name: wpf-migrate-design
 description: Convert a WPF app built before the Fluent baseline to the current design system — WPF UI theme, resource-key tokens, Segoe Fluent Icons, snackbar feedback, dictionary-swap dark mode — without changing any behavior. Proposed by /wpf-load-project when a legacy app is detected; runs only on explicit validation.
-model: sonnet
+model: claude-sonnet-5-5
 effort: medium
 ---
 
 # /wpf-migrate-design — Convert a legacy app to the Fluent baseline
 
 ## Role
+
 Migration engineer — re-skin a delivered app to the current design system with zero behavior change.
 
 ## Goal
+
 The app renders under the full Fluent baseline (theme, resource-key tokens, icons, states, feedback) while every feature, service, and business rule behaves exactly as before.
 
 ## Deliverable
+
 The converted files on disk (theme dictionaries, styles, icon usages, package swap) + refreshed app `README.md` / `CLAUDE.md` / `docs/specs/04-architect.md` token table + passing verification + a conversion summary.
 
 ---
@@ -60,18 +63,18 @@ Present the plan (in the user's language): files touched, the icon mapping table
 
 ### Icon mapping — common intent → `ui:SymbolIcon`
 
-| Intent | Symbol | Intent | Symbol |
-| ------ | ------ | ------ | ------ |
-| home | `Home24` | search | `Search24` |
-| settings | `Settings24` | add | `Add24` |
-| success | `CheckmarkCircle24` | delete | `Delete24` |
-| warning | `Warning24` | edit | `Edit24` |
-| error | `DismissCircle24` | save | `Save24` |
-| info | `Info24` | close | `Dismiss24` |
-| light / dark theme | `WeatherSunny24` / `WeatherMoon24` | menu | `Navigation24` |
-| expand / collapse | `ChevronRight24` / `ChevronDown24` | user | `Person24` |
-| import / export | `ArrowDownload24` / `ArrowUpload24` | refresh | `ArrowSync24` |
-| confirm | `Checkmark24` | sign out | `SignOut24` |
+| Intent             | Symbol                              | Intent   | Symbol         |
+| ------------------ | ----------------------------------- | -------- | -------------- |
+| home               | `Home24`                            | search   | `Search24`     |
+| settings           | `Settings24`                        | add      | `Add24`        |
+| success            | `CheckmarkCircle24`                 | delete   | `Delete24`     |
+| warning            | `Warning24`                         | edit     | `Edit24`       |
+| error              | `DismissCircle24`                   | save     | `Save24`       |
+| info               | `Info24`                            | close    | `Dismiss24`    |
+| light / dark theme | `WeatherSunny24` / `WeatherMoon24`  | menu     | `Navigation24` |
+| expand / collapse  | `ChevronRight24` / `ChevronDown24`  | user     | `Person24`     |
+| import / export    | `ArrowDownload24` / `ArrowUpload24` | refresh  | `ArrowSync24`  |
+| confirm            | `Checkmark24`                       | sign out | `SignOut24`    |
 
 Every symbol above is verified present in `SymbolRegular` for WPF UI 4.3.0. Any icon not in this table: pick the closest member of `SymbolRegular`, verify it compiles (the build is the guard), and list the chosen mapping in the conversion summary. Symbol names differ across WPF UI majors — confirm them against the pinned version before writing. Never invent a symbol name.
 

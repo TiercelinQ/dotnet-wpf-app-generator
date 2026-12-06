@@ -1,19 +1,22 @@
 ---
 name: wpf-p3-surfaces
 description: Phase 3 of the WPF app generation cycle — guided UI co-design based on the layout.md pattern catalog (navigation, content organization, forms), tailored proposal, grouped detail questions, validated synthesis written to the layout spec before Phase 4.
-model: sonnet
+model: claude-sonnet-5-5
 effort: medium
 ---
 
 # /wpf-p3-surfaces — Layout co-design
 
 ## Role
+
 UI designer — map the validated features onto a layout co-defined with the user.
 
 ## Goal
+
 Define the concrete layout (navigation, content organization, forms and actions, drawer/dialog, snackbar position, recurring components), co-designed from the `layout.md` pattern catalog (§12), freely amendable by the user.
 
 ## Deliverable
+
 `docs/specs/03-surfaces.md` (written in the user's language) + on-screen synthesis.
 
 ---
@@ -62,9 +65,10 @@ Compose the proposal from the retained pattern + the answers, adjusted to the va
 **Navigation**
 | [Pane item / Tab / Section / Menu] | Content |
 | --- | ------- |
-| …   | …       |
+| … | … |
 
 **Recurring components**
+
 - [Data grid / Form / Tree / Charts — depending on the features]
 
 > If the Salesforce CLI integration is on (Phase 1), present the **Org Manager** surface as a baseline: a page listing the orgs (connected/disconnected state, default org marked) with add / remove / reconnect / set-default / refresh actions, typically its own pane item. Confirm its placement in the layout. See @rules/sf-cli.md.
@@ -89,16 +93,14 @@ A few choices to confirm:
    B. Dialog (overlay window)
    C. None
 
-[If A — Drawer:]
-3. Drawer width:
-   A. Fixed 320 (design-system.md default)
-   B. Fixed custom — specify the value
-   C. Dynamic (adapts to content)
+[If A — Drawer:] 3. Drawer width:
+A. Fixed 320 (design-system.md default)
+B. Fixed custom — specify the value
+C. Dynamic (adapts to content)
 
-[If B — Dialog:]
-3. Dialog size:
-   A. Fixed — specify width × height
-   B. Dynamic (adapts to content)
+[If B — Dialog:] 3. Dialog size:
+A. Fixed — specify width × height
+B. Dynamic (adapts to content)
 
 4. Dialog internal layout:
    A. Header + main content + footer
