@@ -2,7 +2,7 @@
 name: wpf-save-memory
 description: Memorize an error not to repeat, a structural decision, or a generation preference — persisted into Claude Code native memory (project memory folder + MEMORY.md index), available in later sessions.
 model: claude-haiku-5-5
-effort: low
+effort: high
 ---
 
 # /wpf-save-memory — Memorization

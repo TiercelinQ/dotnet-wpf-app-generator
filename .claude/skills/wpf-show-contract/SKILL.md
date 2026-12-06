@@ -2,7 +2,7 @@
 name: wpf-show-contract
 description: Show the complete validated architectural contract (Phase 4) — tree with the role of each file and the services and commands table. Reads docs/specs/04-architect.md.
 model: claude-haiku-5-5
-effort: low
+effort: high
 ---
 
 # /wpf-show-contract — Validated architectural contract
